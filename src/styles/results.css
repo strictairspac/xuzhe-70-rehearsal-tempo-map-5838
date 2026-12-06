@@ -36,3 +36,6 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+.take-heading { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.table-scroll tbody tr.row-chosen { background: color-mix(in oklch, var(--accent) 14%, var(--panel)); }
+.table-scroll tbody tr.row-chosen th { color: var(--accent); }

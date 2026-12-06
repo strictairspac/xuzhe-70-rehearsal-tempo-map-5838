@@ -15,5 +15,57 @@ export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type Handoff = { runId: string; at: string; note: string; kind?: 'run' | 'splice' }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; splices: SplicePlan[]; role: Role }
+
+export type SpliceTakeInput = {
+  key: 'original' | 'punch'
+  label: string
+  origin: number
+  scale: number
+  coverStart: number
+  coverEnd: number
+  tempo: { start: number; end: number; first: number; last: number }[]
+  cues: { id: string; name: string; beat: number; recorded: number; group: string; action: boolean }[]
+}
+export type SpliceControls = { guard: number; original: Omit<SpliceTakeInput, 'key' | 'label' | 'tempo' | 'cues'>; punch: Omit<SpliceTakeInput, 'key' | 'label' | 'tempo' | 'cues'> }
+export type SpliceCandidate = {
+  beat: number
+  viable: boolean
+  originalActionDistance: number | null
+  punchActionDistance: number | null
+  safety: number | null
+  seamOriginal: number | null
+  seamPunch: number | null
+  retained: number | null
+  reasons: string[]
+}
+export type SpliceCueRoute = {
+  id: string
+  name: string
+  group: string
+  beat: number
+  side: 'original' | 'punch'
+  covered: boolean
+  detail: string
+}
+export type SpliceResult = {
+  solvable: boolean
+  seam: number | null
+  headline: string
+  summary: string
+  metrics: Metric[]
+  findings: Finding[]
+  candidates: SpliceCandidate[]
+  routes: SpliceCueRoute[]
+  plot: Plot
+}
+export type SplicePlan = {
+  id: string
+  at: string
+  fingerprint: string
+  guard: number
+  takeSettings: { original: Record<string, number>; punch: Record<string, number> }
+  sources: string[]
+  result: SpliceResult
+}
